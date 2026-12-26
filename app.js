@@ -1,8 +1,10 @@
+import { visitorDefaults, preferredLanguage } from './locale.js';
+
 const copy = {
   en: {
     taglineStart: 'A tiny studio made with care,', taglineEnd: 'pulled by curiosity.',
     three: 'Three', humans: 'humans', andTwo: 'and two', projects: 'Projects', contact: 'Contact',
-    origin: 'Made in southern Brazil.', skip: 'Skip to projects',
+    origin: 'Made in southern Brazil.', skip: 'Skip to projects', email: 'Email',
     aboutProject: ' — about this project, in development', newTab: ' (opens in a new tab)', raulOnX: ' — Raul on X (opens in a new tab)',
     directory: 'Studio directory', mascot: 'Our two-husky studio mascot', close: 'Close project details',
     status: 'In development. Not publicly available yet.', getInTouch: 'Get in touch',
@@ -16,7 +18,7 @@ const copy = {
   pt: {
     taglineStart: 'Um pequeno estúdio feito com carinho,', taglineEnd: 'puxado pela curiosidade.',
     three: 'Três', humans: 'humanos', andTwo: 'e dois', projects: 'Projetos', contact: 'Contato',
-    origin: 'Feito no sul do Brasil.', skip: 'Ir para os projetos',
+    origin: 'Feito no sul do Brasil.', skip: 'Ir para os projetos', email: 'E-mail',
     aboutProject: ' — sobre este projeto, em desenvolvimento', newTab: ' (abre em uma nova aba)', raulOnX: ' — Raul no X (abre em uma nova aba)',
     directory: 'Diretório do estúdio', mascot: 'Mascote do estúdio com nossos dois huskies', close: 'Fechar detalhes do projeto',
     status: 'Em desenvolvimento. Ainda não disponível ao público.', getInTouch: 'Entre em contato',
@@ -29,8 +31,11 @@ const copy = {
   }
 };
 const root = document.documentElement;
-let language = 'en';
-try { if (localStorage.getItem('treno-language') === 'pt') language = 'pt'; } catch { /* Keep English when storage is unavailable. */ }
+const visitor = visitorDefaults(Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.language);
+let language = visitor.language;
+try { language = preferredLanguage(localStorage.getItem('treno-language'), visitor.language); } catch { /* Use the automatic language. */ }
+const contactUrl = `mailto:${visitor.email}`;
+document.querySelector('[data-contact-email]').href = contactUrl;
 const languageToggle = document.querySelector('[data-language-toggle]');
 const system = matchMedia('(prefers-color-scheme: dark)');
 let preference = root.dataset.preference || 'system';
@@ -160,7 +165,7 @@ reducedMotion.addEventListener('change', () => {
 system.addEventListener('change', applyTheme);
 window.addEventListener('storage', event => {
   if (event.key === 'treno-language' || event.key === null) {
-    language = event.newValue === 'pt' ? 'pt' : 'en';
+    language = preferredLanguage(event.newValue, visitor.language);
     applyLanguage();
   }
   if (event.key !== 'treno-theme' && event.key !== null) return;
@@ -176,6 +181,14 @@ const projects = {
 const dialog = document.querySelector('#project-dialog');
 let opener;
 let activeProject = 'awoo';
+function updateProject() {
+  const project = projects[activeProject];
+  document.querySelector('#project-name').textContent = project.name;
+  document.querySelector('#project-image').setAttribute('href', project.icon);
+  document.querySelector('#project-platform').textContent = copy[language][project.kindKey];
+  document.querySelector('#project-description').textContent = copy[language][project.descriptionKey];
+  document.querySelector('#project-contact').href = `${contactUrl}?subject=${encodeURIComponent(project.name)}`;
+}
 function applyLanguage() {
   const text = copy[language];
   root.lang = language === 'pt' ? 'pt-BR' : 'en';
@@ -184,9 +197,7 @@ function applyLanguage() {
   languageToggle.setAttribute('aria-label', text.languageLabel);
   languageToggle.title = text.languageLabel;
   document.querySelector('[data-language-code]').textContent = language === 'pt' ? 'BR' : 'EN';
-  const project = projects[activeProject];
-  document.querySelector('#project-platform').textContent = text[project.kindKey];
-  document.querySelector('#project-description').textContent = text[project.descriptionKey];
+  updateProject();
   const shareTitle = `Trenó — ${text.taglineStart} ${text.taglineEnd}`;
   document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(el => { el.content = shareTitle; });
   document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(el => { el.content = text.description; });
@@ -201,14 +212,9 @@ languageToggle.addEventListener('click', () => {
 applyLanguage();
 document.querySelectorAll('[data-project]').forEach(button => {
   button.addEventListener('click', () => {
-    const project = projects[button.dataset.project];
     activeProject = button.dataset.project;
     opener = button;
-    document.querySelector('#project-name').textContent = project.name;
-    document.querySelector('#project-platform').textContent = copy[language][project.kindKey];
-    document.querySelector('#project-description').textContent = copy[language][project.descriptionKey];
-    document.querySelector('#project-image').setAttribute('href', project.icon);
-    document.querySelector('#project-contact').href = `mailto:rauldeavila93@gmail.com?subject=${encodeURIComponent(project.name)}`;
+    updateProject();
     dialog.showModal();
   });
 });

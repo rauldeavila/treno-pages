@@ -40,6 +40,7 @@
       })();
     </script>
     <link rel="stylesheet" href="/styles.css">
+    <link rel="modulepreload" href="/locale.js">
     <script type="module" src="/app.js"></script>
   </head>
   <body>
@@ -87,7 +88,7 @@
           <section class="directory-section contact" aria-labelledby="contact-title">
             <h2 id="contact-title" data-i18n="contact">Contact</h2>
             <ul>
-              <li><a href="mailto:rauldeavila93@gmail.com">Email</a></li>
+              <li><a data-contact-email data-i18n="email" href="mailto:hello@trenosoftware.com">Email</a></li>
               <li><a href="https://x.com/bwulf11" target="_blank" rel="noopener noreferrer">Twitter<span class="sr-only" data-i18n="newTab"> (opens in a new tab)</span></a></li>
             </ul>
           </section>
@@ -118,7 +119,7 @@
         <h2 id="project-name">Awoo Engine</h2>
         <p id="project-description">Our own engine for making 2D and 3D games, with a native editor and water, light, and smoke that react to the world.</p>
         <p class="project-status" data-i18n="status">In development. Not publicly available yet.</p>
-        <a id="project-contact" class="dialog-contact" data-i18n="getInTouch" href="mailto:rauldeavila93@gmail.com?subject=Awoo%20Engine">Get in touch</a>
+        <a id="project-contact" class="dialog-contact" data-i18n="getInTouch" href="mailto:hello@trenosoftware.com?subject=Awoo%20Engine">Get in touch</a>
       </div>
     </dialog>
   </body>
