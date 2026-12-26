@@ -1,0 +1,107 @@
+@font-face{font-family:Allo;src:url('/fonts/allo-variable.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Serif';src:url('/fonts/ibm-plex-serif-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Serif';src:url('/fonts/ibm-plex-serif-medium.woff') format('woff');font-weight:500;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--bg:#1c1c1e;--fg:#f5f5f4;--secondary:#c6c6c8;--muted:#a2a2a7;--panel:#242426;--button:#333336;--focus:#e8e8e8;--hairline:#424246;--ink:#fdfdfd;font-family:'IBM Plex Serif',Georgia,serif;background:var(--bg);color:var(--fg);font-synthesis:none}
+:root[data-theme='light']{color-scheme:light;--bg:#fafaf9;--fg:#1c1c1e;--secondary:#414145;--muted:#63636a;--panel:#fff;--button:#e8e8e6;--focus:#242426;--hairline:#d4d4d4;--ink:#000}
+*{box-sizing:border-box}
+body{margin:0;min-width:280px}
+/* Fine monochrome grain, one dot per physical pixel. It stays behind the artwork and never captures clicks. */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url('/assets/grain.png') repeat;background-size:160px 160px;opacity:.11}
+:root[data-theme='light'] body::before{opacity:.075;filter:brightness(1.5)}
+@media(max-resolution:1.4dppx){body::before{background-size:320px 320px}}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.13em;text-decoration-color:currentColor}
+button{cursor:pointer}
+a:hover,.project-link:hover .link-name{color:var(--secondary)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:6px;border-radius:3px}
+::selection{background:var(--fg);color:var(--bg)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:16px;left:16px;z-index:10;padding:12px 16px;background:var(--fg);color:var(--bg);transform:translateY(-180%);font-family:system-ui,sans-serif}
+.skip-link:focus{transform:translateY(0)}
+.page{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;padding:0 clamp(24px,5vw,80px)}
+.studio{width:min(1136px,100%);margin:clamp(56px,8vh,100px) auto 72px;display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:clamp(56px,7vw,112px);align-items:start}
+.brand-mark{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 0 44px;line-height:0}
+.brand-art{display:block;width:100%;height:100%;overflow:visible;color:var(--ink)}
+.theme-light{display:none!important}
+:root[data-theme='light'] .theme-light{display:block!important}
+:root[data-theme='light'] .theme-dark{display:none!important}
+.tagline{font-size:clamp(25px,2.35vw,34px);font-weight:500;line-height:1.36;letter-spacing:-.035em;margin:0 0 28px;color:var(--secondary)}
+.byline{font-size:clamp(17px,1.45vw,21px);line-height:1.8;letter-spacing:-.025em;color:var(--muted);margin:0}
+.byline a:hover{color:var(--fg)}
+.huskies{white-space:nowrap}
+.directory{padding-top:24px}
+.directory-section+.directory-section{margin-top:46px}
+.directory h2,.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:500;line-height:1.5;letter-spacing:.025em;margin:0 0 20px;color:var(--secondary)}
+ul{padding:0;margin:0;list-style:none}
+.project-list{display:grid;gap:22px}
+.project-link{display:flex;gap:16px;align-items:center;width:fit-content;max-width:100%;text-decoration:none;font-size:28px;font-weight:500;letter-spacing:-.045em;line-height:1.3;border:0;background:none;padding:0;text-align:left}
+.project-label{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;row-gap:3px}
+.link-name{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
+.platform{font-size:14px;font-weight:400;letter-spacing:-.02em;color:var(--secondary);white-space:nowrap}
+/* Like the huskies in the seal, the icons stay white on black in both themes. */
+.icon-sprite{position:absolute}
+.project-icon,.dialog-icon{color:#000;--icon-paper:#fff}
+.project-icon{flex-shrink:0;width:46px;height:46px;display:block}
+.contact li{font-size:28px;font-weight:500;line-height:1.5;letter-spacing:-.04em}
+.footer{margin-top:auto;padding:0 0 25px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;min-height:68px}
+.origin{grid-column:2;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:500;letter-spacing:.015em;margin:0;line-height:1.6}
+.appearance{justify-self:end;position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted)}
+.appearance:hover{background:var(--button);color:var(--fg)}
+.appearance .theme-icon{position:absolute;width:20px;height:20px;opacity:0;transform:rotate(-70deg) scale(.45);pointer-events:none}
+:root[data-preference='light'] [data-theme-icon='light'],:root[data-preference='dark'] [data-theme-icon='dark'],:root[data-preference='system'] [data-theme-icon='system']{opacity:1;transform:rotate(0) scale(1)}
+svg{display:block}
+.appearance svg,.dialog-close svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+dialog{color:var(--fg);background:var(--panel);border:1px solid var(--hairline);border-radius:22px;padding:0;width:min(480px,calc(100% - 40px));max-height:calc(100svh - 40px)}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(5px)}
+.dialog-content{padding:42px;position:relative}
+.dialog-close{position:absolute;right:17px;top:17px;width:38px;height:38px;border:0;border-radius:50%;padding:10px;background:var(--button)}
+.dialog-icon{display:block;width:72px;height:72px;margin-bottom:24px}
+.eyebrow{margin-bottom:8px;font-size:12px}
+dialog h2{font-family:Allo,sans-serif;font-weight:900;font-variation-settings:'wght' 900,'ROND' 100,'opsz' 32;font-size:42px;line-height:1.1;margin:0 0 20px}
+#project-description{font-size:21px;line-height:1.5;margin:0 0 24px;color:var(--secondary)}
+.project-status{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 24px}
+.dialog-contact{font-size:19px}
+@media(min-width:1700px){.studio{margin-top:10vh}}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr) 300px;gap:45px}.project-link,.contact li{font-size:25px}.project-link{gap:12px}.brand-mark{margin-bottom:40px}.tagline{font-size:27px}.byline{font-size:17px}.platform{font-size:12px}}
+@media(max-width:700px){.page{padding:0 28px}.studio{display:block;margin-top:68px;margin-bottom:76px}.brand-mark{width:min(320px,100%);margin-bottom:42px}.tagline{font-size:28px;line-height:1.4;max-width:420px;margin-bottom:22px}.byline{font-size:18px}.directory{margin-top:68px;padding:0}.directory-section+.directory-section{margin-top:38px}.project-link,.contact li{font-size:27px}.project-link{gap:16px}.project-list{gap:22px}.platform{font-size:14px}.footer{display:flex;justify-content:space-between;padding-bottom:24px;gap:12px}.origin{font-size:11px}.dialog-content{padding:32px}}
+@media(max-width:360px){.page{padding:0 22px}.tagline{font-size:25px}.byline{font-size:16px}.project-link,.contact li{font-size:24px}.project-icon{width:42px;height:42px}.footer{flex-direction:column;gap:20px}.platform{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.appearance .theme-icon{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease}.appearance:active{transform:scale(.92)}.appearance,a,.link-name{transition:color .18s ease,background-color .18s ease}dialog[open]{animation:dialog-in .16s ease-out}@keyframes dialog-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+
+.preferences{justify-self:end;display:flex;align-items:center;gap:4px;flex-shrink:0}
+.language-toggle{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:68px;padding:0 10px;border:0;border-radius:24px;background:none;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:500}
+.language-toggle:hover{background:var(--button);color:var(--fg)}
+.language-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){.language-toggle{transition:color .18s ease,background-color .18s ease}.language-toggle svg{transition:transform .3s ease}.language-toggle:active svg{transform:rotate(30deg)}}
+
+/* Reveal the new page over an unchanged snapshot of the previous theme. */
+::view-transition-group(root){animation:none}
+::view-transition-image-pair(root){isolation:isolate}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+::view-transition{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-new(root){animation:theme-reveal var(--theme-reveal-duration,1200ms) cubic-bezier(.45,0,.25,1) both}
+  @keyframes theme-reveal{
+    from{clip-path:circle(0px at var(--theme-reveal-x) var(--theme-reveal-y))}
+    to{clip-path:circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y))}
+  }
+}
+
+/* The live vector changes shape while the old snapshot clears at the color boundary. */
+@property --brand-mask-radius{syntax:'<length>';inherits:false;initial-value:0px}
+::view-transition-group(brand){animation:none}
+::view-transition-image-pair(brand){isolation:isolate;overflow:visible}
+::view-transition-old(brand),::view-transition-new(brand){animation:none;mix-blend-mode:normal}
+::view-transition-old(brand){z-index:1;mask-image:radial-gradient(circle at var(--brand-reveal-x) var(--brand-reveal-y),transparent var(--brand-mask-radius),#000 calc(var(--brand-mask-radius) + .5px))}
+::view-transition-new(brand){z-index:2}
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-old(brand){animation:brand-clear var(--theme-reveal-duration,1200ms) cubic-bezier(.45,0,.25,1) both}
+  @keyframes brand-clear{from{--brand-mask-radius:0px}to{--brand-mask-radius:var(--theme-reveal-radius)}}
+  ::view-transition-new(brand){animation:brand-reveal var(--theme-reveal-duration,1200ms) cubic-bezier(.45,0,.25,1) both}
+  @keyframes brand-reveal{
+    from{clip-path:circle(0px at var(--brand-reveal-x) var(--brand-reveal-y))}
+    to{clip-path:circle(var(--theme-reveal-radius) at var(--brand-reveal-x) var(--brand-reveal-y))}
+  }
+}
